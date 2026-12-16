@@ -1518,6 +1518,64 @@ class TestProcessorFormatter:
         assert proc.format(record)
         assert "le msg: %s" == event_dicts[0]["event"]
 
+    def test_forwards_positional_args_to_logging_formatter(self):
+        """
+        Positional *args are forwarded to logging.Formatter.__init__ without
+        conflicting with fmt.
+        """
+        proc = ProcessorFormatter(
+            None,
+            [ProcessorFormatter.remove_processors_meta, KeyValueRenderer()],
+            None,
+            False,
+            False,
+            None,
+            False,
+            True,
+            "%(levelname)s:%(asctime)s:%(message)s",
+            "%Y",
+        )
+        record = logging.LogRecord(
+            "foo",
+            logging.INFO,
+            "path.py",
+            42,
+            "hello",
+            (),
+            None,
+        )
+
+        formatted = proc.format(record)
+
+        assert formatted.startswith("INFO:")
+        assert formatted.endswith(":event='hello'")
+        assert "%Y" == proc.datefmt
+
+    def test_style_without_fmt(self):
+        """
+        Passing style="{" without fmt uses logging.Formatter's default
+        format for that style instead of "%(message)s".
+        """
+        proc = ProcessorFormatter(
+            processors=[
+                ProcessorFormatter.remove_processors_meta,
+                KeyValueRenderer(),
+            ],
+            style="{",
+        )
+        record = logging.LogRecord(
+            "foo",
+            logging.INFO,
+            "path.py",
+            42,
+            "hello",
+            (),
+            None,
+        )
+
+        assert "{message}" == proc._fmt
+        assert "event='hello'" == proc.format(record)
+
 
 @pytest_asyncio.fixture(name="abl")
 async def _abl(cl):

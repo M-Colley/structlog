@@ -1120,8 +1120,7 @@ class ProcessorFormatter(logging.Formatter):
         *args: Any,
         **kwargs: Any,
     ) -> None:
-        fmt = kwargs.pop("fmt", "%(message)s")
-        super().__init__(*args, fmt=fmt, **kwargs)  # type: ignore[misc]
+        super().__init__(*args, **kwargs)
 
         if processor and processors:
             msg = (
