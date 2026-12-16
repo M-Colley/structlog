@@ -49,6 +49,17 @@ class BoundLoggerBase:
         See also `custom-wrappers`.
     """
 
+    _processors: Iterable[Processor]
+    """
+    Processors that are run on log events.
+
+    .. note::
+
+        Despite underscore available **read-only** to custom wrapper classes.
+
+        See also `custom-wrappers`.
+    """
+
     def __init__(
         self,
         logger: WrappedLogger,

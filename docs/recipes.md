@@ -137,10 +137,11 @@ user='fprefect' status='user_error' event='user.forgot_towel'
 You can observe the following:
 
 - The wrapped logger can be found in the instance variable {attr}`structlog.BoundLoggerBase._logger`.
+- The configured processors can be found in the instance variable {attr}`structlog.BoundLoggerBase._processors`.
 - The helper method {meth}`structlog.BoundLoggerBase._proxy_to_logger` that is a [DRY] convenience function that runs the processor chain, handles possible {class}`structlog.DropEvent`s and calls a named function on `_logger`.
 - You can run the chain by hand through using {meth}`structlog.BoundLoggerBase._process_event` .
 
-These two methods and one attribute are all you need to write own *bound loggers*.
+These two methods and two attributes are all you need to write own *bound loggers*.
 
 [dry]: https://en.wikipedia.org/wiki/Don%27t_repeat_yourself
 
